@@ -2,11 +2,13 @@ import sqlite3
 DATABASE = "memo.db"
 
 def get_connection():
+    """データベースへの接続を取得する"""
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
 
 def init_db():
+    """データベースを初期化する (テーブルを作成する) """
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""
@@ -22,6 +24,7 @@ def init_db():
     conn.close()
 
 def get_all_memos():
+    """すべてのメモを取得する"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM memos ORDER BY updated_at DESC")
@@ -30,6 +33,7 @@ def get_all_memos():
     return memos
 
 def get_memo(memo_id):
+    """指定されたIDのメモを取得する"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM memos WHERE id = ?",(memo_id,))
@@ -40,6 +44,7 @@ def get_memo(memo_id):
     return None
 
 def create_memo(title, body):
+    """新しいメモを作成する"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
@@ -52,6 +57,7 @@ def create_memo(title, body):
     return memo_id
 
 def update_memo(memo_id, title, body):
+    """指定されたIDのメモを更新する"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
@@ -64,6 +70,7 @@ def update_memo(memo_id, title, body):
     return changes > 0
 
 def delete_memo(memo_id):
+    """指定されたIDのメモを削除する"""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("DELETE FROM memos WHERE id = ?", (memo_id,))

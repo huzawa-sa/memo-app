@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
@@ -11,6 +12,7 @@
     </header>
 
     <main>
+        <!-- メモ入力フォーム-->
         <section class="form-section">
             <h2>メモの作成・編集</2>
             <form id="memo-form">
@@ -31,10 +33,11 @@
             </form>
             <input type="hidden" id="memo-id">
         </section>
-
+        <!-- メモ一覧-->
         <section class="list-section">
             <h2>メモ一覧</h2>
             <div id="memo-list">
+                <!-- ここに JavaScript でメモが表示される -->
                 <p class="empty-message">メモがまだありません。上のフォームから作成してみましょう。</p>
             </div>
         </section>

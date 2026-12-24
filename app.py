@@ -3,7 +3,7 @@ from database import init_db, get_all_memos, get_memo, create_memo, update_memo,
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
-
+#アプリ起動時にDBを初期化
 init_db()
 
 @app.route("/")
@@ -12,24 +12,30 @@ def index():
     
 @app.route("/api/memos", methods=["GET"])
 def api_get_memos():
+    
     memos = get_all_memos()
     return jsonify(memos)
 
 @app.route("/api/memos", methods=["POST"])
 def api_create_memo():
+    """新しいメモを作成する"""
     data = request.get_json()
+    # バリデーション (入力チェック)
     if not data:
         return jsonify({"error": "リクエストボディが空です"}), 400
     title = data.get("title")
     body = data.get("body")
     if not title or not body:
         return jsonify({"error": "title と body は必須です"}), 400
+    # メモを作成
     memo_id = create_memo(title, body)
+    # 作成したメモを取得して返す
     memo = get_memo(memo_id)
     return jsonify(memo), 201
 
 @app.route("/api/memos/<int:id>", methods=["GET"])
 def api_get_memo(id):
+    """指定されたIDのメモを取得する"""
     memo = get_memo(id)
     if not memo:
         return jsonify({"error": "メモが見つかりません"}), 404
@@ -37,6 +43,7 @@ def api_get_memo(id):
 
 @app.route("/api/memos/<int:id>", methods=["PUT"])
 def api_update_memo(id):
+    """指定されたIDのメモを更新する"""
     memo = get_memo(id)
     if not memo:
         return jsonify({"error": "メモが見つかりません"}), 404
@@ -47,12 +54,15 @@ def api_update_memo(id):
     body = data.get("body")
     if not title or not body:
         return jsonify({"error": "title と body は必須です"}), 400
+    # メモを更新
     update_memo(id, title, body)
+    # 更新後のメモを返す
     updated_memo = get_memo(id)
     return jsonify(updated_memo)
 
 @app.route("/api/memos/<int:id>", methods=["DELETE"])
 def api_delete_memo(id):
+    """指定されたIDのメモを削除する"""
     memo = get_memo(id)
     if not memo:
         return jsonify({"error": "メモが見つかりません"}), 404
